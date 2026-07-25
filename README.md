@@ -1,4 +1,4 @@
-# NAFDAC-Fake-Drug-Detection-MVP
+# Fake-Drug-Detection-MVP
 
 
 
