@@ -70,6 +70,29 @@ The performance of the tuned `GradientBoostingClassifier` on the test set is as 
 *   **Recall for Suspicious (Class 0):** The model correctly identifies 54% of all truly suspicious drugs. This was the primary optimization target during tuning.
 *   **Precision for Suspicious (Class 0):** When the model predicts a drug is suspicious, it is correct 79% of the time.
 
+## Suggestions for Improvement:
+
+Given the primary goal of identifying counterfeit drugs, improving the recall for the 'Suspicious' class (Class 0) should be the main focus, even if it means a slight reduction in precision. This minimizes the risk of missing dangerous products.
+
+1. **Further Hyperparameter Tuning:** Re-tune the `GradientBoostingClassifier` (or other models) with an even greater emphasis on recall for Class 0. 
+2. **Advanced Ensemble Methods:** Experiment with other advanced ensemble techniques like XGBoost, LightGBM, or CatBoost, which are often state-of-the-art for tabular data and can provide better performance than traditional Gradient Boosting.
+3. **Anomaly Detection Techniques:** Given that counterfeit drugs are likely anomalies compared to genuine ones, consider incorporating unsupervised anomaly detection algorithms (e.g., Isolation Forest, One-Class SVM) to complement the supervised classification.
+4. **Threshold Adjustment:**  Adjusting the classification threshold for the 'suspicious' probability can directly impact recall. A lower threshold for predicting 'suspicious' will increase recall (catch more counterfeits) but might also increase false positives. The optimal threshold should be determined based on the operational cost of false positives vs. false negatives.
+5. **Expand Negative Data:** While synthetic data is valuable, access to real-world counterfeit data (e.g., historical seizure records, NAFDAC public alerts for unregistered products) would significantly enhance the model's ability to recognize actual fraudulent patterns.
+
+### Additional Features for Identifying Counterfeit Drugs:
+
+To achieve more robust counterfeit detection, consider integrating the following additional features:
+
+* **Batch Number/Manufacturing Date Anomalies:** If available, analyze patterns in batch numbers or manufacturing/expiry dates. Counterfeits might have inconsistent date formats, implausible dates (e.g., in the future), or batch numbers that don't conform to expected internal patterns.
+* **Supplier/Distributor Network Analysis:** (Requires external data) Information on authorized suppliers and distributors could be a strong feature. If a product is linked to an unauthorized channel, it's suspicious.
+* **Packaging/Labeling Text Analysis:** (Advanced) Analyze text found on packaging for common misspellings, grammatical errors, or deviations from official labeling. This would likely require OCR (Optical Character Recognition) on images and then text similarity analysis.
+* **Barcode/QR Code Validation:** (Requires external data) Integrate a module that validates barcodes or QR codes against an authentic database. Invalid or non-existent codes would be a strong indicator of counterfeiting.
+* **Geospatial Information:**  If the location of sale or manufacturing is known, analyze if it aligns with authorized distribution regions or known counterfeit hotspots.
+* **Sentiment Analysis (User Reviews/Complaints):**  Public feedback or complaints related to a drug product could be indicative of quality issues that might be linked to counterfeiting.
+* **Image Analysis (Visual Inspection Features):** With images of the drugs/packaging are available, deep learning models could be trained to identify visual discrepancies, such as incorrect fonts, logos, or packaging design errors.
+By implementing a combination of these improvements and additional features, the system can evolve into a more comprehensive and reliable tool for combating fake drugs.
+
 ## How to Run
 
 ### 1. In Google Colab
