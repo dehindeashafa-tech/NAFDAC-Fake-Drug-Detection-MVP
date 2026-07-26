@@ -6,7 +6,7 @@
 
 **Title:** Fake Drug Text/Barcode Checker
 
-**Overview:** This project delivers a Minimum Viable Product (MVP) aimed at flagging unverified or counterfeit pharmaceuticals in Nigeria. By leveraging data scraped from the NAFDAC Green Book and advanced machine learning techniques, the system helps identify suspicious drug entries based on their registration details, textual descriptions, and NAFDAC Registration Numbers (NRNs).
+**Overview:** This project delivers a Minimum Viable Product (MVP) aimed at flagging unverified or counterfeit pharmaceuticals in Nigeria. By leveraging data scraped from the NAFDAC Green Book and advanced machine learning techniques, the system helps identify suspicious drug entries based on their registration details, textual descriptions, and NAFDAC Registration Numbers (NRNs). This is a capstone project for 3MTT AI/ML learning track.
 
 ## Dataset Summary
 
